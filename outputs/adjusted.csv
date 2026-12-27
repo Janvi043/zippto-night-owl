@@ -1,0 +1,4 @@
+metric,adjusted_diff,ci_low,ci_high,p
+night_orders,0.0968,0.0672,0.1265,0.0
+converted,0.0036,-0.0043,0.0114,0.3736
+all_var_cm,-7.1197,-12.2933,-1.9461,0.007

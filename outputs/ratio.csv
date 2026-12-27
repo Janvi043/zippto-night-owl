@@ -1,0 +1,4 @@
+metric,control,free,diff,ci_low,ci_high,p
+night_gmv_per_order,474.5427,475.5359,0.9932,-4.2067,6.1932,0.7081
+night_var_cm_per_order,61.9853,37.2584,-24.7269,-25.8681,-23.5857,0.0
+night_cm_per_order,-8.3149,-32.9137,-24.5987,-26.1694,-23.028,0.0

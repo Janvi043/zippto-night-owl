@@ -1,0 +1,2 @@
+metric,control,free,diff,ci_low,ci_high,lift_pct,p
+night_orders_cuped,0.6501,0.7467,0.0966,0.067,0.1262,14.8595,0.0
