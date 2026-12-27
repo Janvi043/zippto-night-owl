@@ -1,6 +1,6 @@
 """Builds report/report.pdf and report/cfo_memo.pdf. Run from repo root after run.py and analysis.py."""
 import pathlib, duckdb, pandas as pd
-from reportlab.platypus import SimpleDocTemplate, Paragraph, Table, TableStyle, Spacer
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Table, TableStyle, Spacer, PageBreak
 from reportlab.lib.styles import getSampleStyleSheet
 from reportlab.lib.pagesizes import A4
 from reportlab.lib import colors
@@ -62,7 +62,6 @@ report = [Paragraph("Zippto Night Owl: analysis report", ss["Title"]),
  B("My checks: I ran the pipeline and dashboard on my own computer, and the Ask the data page returned the correct night margin for all four cities."),
  B("The Ask the data page uses Google's Gemini to turn a question into SQL, and shows the query so it can be checked."),
  B("Also: the first analysis script reused the name C, which clashed with the model formula's C() and crashed; it was renamed and rerun.")]
-build("report/report.pdf", report)
 
 memo = [Paragraph("To: CFO | Night delivery decision | 27 December 2026", ss["Title"]),
  H("Decision"), P("Keep night delivery, but stop waiving the night fee now. Trial 2 night stores instead of 4 in Gurugram and Hyderabad for 6 weeks. Do not expand until night margin per order is positive."),
@@ -77,4 +76,6 @@ memo = [Paragraph("To: CFO | Night delivery decision | 27 December 2026", ss["Ti
  B("Longer delivery distances could hurt on-time performance (now 80.3% at night) and rider cost."),
  B("Removing a waiver users already had may cause more drop-off than the control group suggests. The test ran only 8 weeks."),
  H("Trial gates (week 6)"), P("Keep 2 stores if night margin per order is at least zero, orders are at least 87% of baseline and on-time is at least 75%. Otherwise close night delivery in that city. Review Mumbai, which is near break-even, at the same time.")]
-build("report/cfo_memo.pdf", memo)
+build("report/cfo_memo.pdf", list(memo))
+# The submission form wants the memo inside the report, so it is page 1
+build("report/report.pdf", memo + [PageBreak()] + report)
