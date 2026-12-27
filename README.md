@@ -5,7 +5,7 @@
 ## Deliverables
 - Report: [report/report.pdf](report/report.pdf)
 - CFO memo (1 page): [report/cfo_memo.pdf](report/cfo_memo.pdf)
-- Live dashboard: **ADD_YOUR_STREAMLIT_LINK**
+- Live dashboard: https://zippto-night-owl-janvi.streamlit.app
 - SQL: [sql/](sql/) · answers with queries: [outputs/answers.md](outputs/answers.md)
 
 ## The 12 answers
